@@ -1,3 +1,5 @@
+import { siteName } from '../lib/site';
+
 export type Category = {
   slug: string;
   name: string;
@@ -7,7 +9,7 @@ export type Category = {
   image: string;
 };
 
-export const categories: Category[] = [
+const originalCategories: Category[] = [
   {
     slug: 'private-menu',
     name: '私房菜单',
@@ -89,6 +91,28 @@ export const categories: Category[] = [
     image: 'images/covers/media.svg'
   }
 ];
+
+function topic(slug: string, name: string, description: string, accent: string, cover: string): Category {
+  return { slug, name, deck: description, description, accent, image: `images/covers/${cover}.svg` };
+}
+
+const languageCategories = [
+  topic('study-notes', '词汇与表达', '按语境整理单词、搭配和例句。', '#397461', 'study'),
+  topic('grammar', '语法与句型', '梳理规则、常用句型和易错点。', '#6258a0', 'thinking'),
+  topic('reading-listening', '阅读与听力', '记录输入材料、摘录和理解难点。', '#806127', 'reading'),
+  topic('speaking-writing', '口语与写作', '保存复述、对话和写作练习。', '#a14d53', 'essay')
+];
+
+const projectCategories = [
+  topic('projects', '项目总览', '记录项目目标、范围和里程碑。', '#416fc1', 'projects'),
+  topic('architecture', '设计与架构', '整理方案、接口和关键技术决策。', '#705bc4', 'thinking'),
+  topic('implementation', '实现与交付', '记录开发、测试、部署和交付过程。', '#167b81', 'tools'),
+  topic('retrospectives', '复盘与改进', '总结验证结果和下一步改进。', '#995529', 'professional')
+];
+
+export const categories = siteName === 'LangNote'
+  ? languageCategories
+  : siteName === 'project' ? projectCategories : originalCategories;
 
 export function getCategory(slug: string) {
   return categories.find((category) => category.slug === slug);

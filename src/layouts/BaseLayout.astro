@@ -20,7 +20,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-site={siteName}>
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content={description} />

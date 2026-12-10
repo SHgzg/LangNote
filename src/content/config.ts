@@ -10,7 +10,13 @@ const postCategories = [
   'projects',
   'tools',
   'life',
-  'media'
+  'media',
+  'grammar',
+  'reading-listening',
+  'speaking-writing',
+  'architecture',
+  'implementation',
+  'retrospectives'
 ] as const;
 
 const posts = defineCollection({

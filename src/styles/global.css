@@ -18,6 +18,74 @@
   --font-serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
 }
 
+:root[data-site="LangNote"] {
+  --bg: #edf5ee;
+  --surface: #f5fbf4;
+  --soft: #d6e8da;
+  --ink: #173b30;
+  --muted: #476356;
+  --radius: 18px;
+  --site-accent: #2c6c56;
+}
+
+:root[data-site="project"] {
+  --bg: #eef3fa;
+  --surface: #f8faff;
+  --soft: #dae5f5;
+  --ink: #142b49;
+  --muted: #455c78;
+  --radius: 4px;
+  --site-accent: #275eac;
+  --font-serif: var(--font-sans);
+}
+
+:root:is([data-site="LangNote"], [data-site="project"]) body {
+  background: var(--bg);
+}
+
+:root:is([data-site="LangNote"], [data-site="project"]) .home-hero {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  margin-block: 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: clamp(26px, 6vw, 72px);
+}
+
+:root[data-site="LangNote"] .home-hero {
+  border-bottom: 5px solid var(--site-accent);
+}
+
+:root[data-site="project"] .home-hero {
+  border-left: 6px solid var(--site-accent);
+  background-image: repeating-linear-gradient(90deg, transparent 0 47px, var(--line) 47px 48px);
+  background-size: 35% 100%;
+  background-repeat: no-repeat;
+  background-position: right;
+}
+
+:root:is([data-site="LangNote"], [data-site="project"]) .category-card img,
+:root:is([data-site="LangNote"], [data-site="project"]) .category-hero img {
+  display: none;
+}
+
+:root:is([data-site="LangNote"], [data-site="project"]) .category-hero {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:root:is([data-site="LangNote"], [data-site="project"]) .category-card {
+  min-height: 0;
+  padding: 18px;
+  border-top: 3px solid var(--accent);
+}
+
+@media (min-width: 981px) {
+  :root:is([data-site="LangNote"], [data-site="project"]) .category-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #171817;

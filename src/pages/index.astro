@@ -18,7 +18,6 @@ for (const post of posts) {
 <BaseLayout>
   <section class="home-hero">
     <div class="hero-copy">
-      <p class="eyebrow">Personal knowledge garden</p>
       <h1>{siteName}</h1>
       <p class="hero-lede">{siteDescription}</p>
       <div class="hero-actions">
@@ -27,9 +26,9 @@ for (const post of posts) {
         <a class="button button--ghost" href={sitePath('archive/')}>查看归档</a>
       </div>
     </div>
-    <figure class="hero-media">
+    {siteName === 'iNote' && <figure class="hero-media">
       <img src={assetPath('images/home-studio.svg')} alt="书桌、笔记本、餐盘和阅读材料组成的个人博客视觉图" />
-    </figure>
+    </figure>}
   </section>
 
   <section class="section-shell section-shell--tight">
