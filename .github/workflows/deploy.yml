@@ -1,0 +1,88 @@
+name: Deploy Astro site to Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "src/content/posts/**"
+      - "src/content/config.ts"
+      - "src/data/categories.ts"
+      - "public/images/covers/**"
+      - "src/pages/**"
+      - "src/layouts/**"
+      - "src/components/**"
+      - "src/lib/**"
+      - "src/styles/**"
+      - "astro.config.*"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "tsconfig.json"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  ASTRO_TELEMETRY_DISABLED: "1"
+  NOTE_SITE: ${{ github.event.repository.name }}
+
+jobs:
+  build:
+    name: Validate and package Pages artifact
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.9
+          run_install: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run Astro checks
+        run: pnpm exec astro check
+
+      - name: Build site
+        run: pnpm exec astro build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    needs: build
+    runs-on: ubuntu-latest
+    name: Deploy
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
